@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Log Journal Entry</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f8f8f8;
+      margin: 50px;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 1px solid #e0e0e0;
+    }
+    h1 {
+      text-align: center;
+      color: #333333;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    p.description {
+      text-align: center;
+      font-size: 14px;
+      color: #666666;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #d0d0d0;
+      resize: vertical;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      background-color: #f0f0f0;
+      color: #333333;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #e0e0e0;
+    }
+    .success-message {
+      text-align: center;
+      color: #4caf50;
+      font-weight: 600;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Journal Entry</h1>
+    <p class="description">Write a 2–3 sentence summary of your day and how you feel about it today.</p>
+    <form id="journalForm" action="https://hidradedd.app.n8n.cloud/webhook-test/moodlog" method="POST">
+      <textarea name="journalEntry" id="journalEntry" placeholder="Type your thoughts here..."></textarea><br>
+      <button type="submit">Submit Entry</button>
+      <p class="success-message" id="successMessage">Entry submitted!</p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('journalFom');
+    const message = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const data = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: data
+      })
+      .then(response => {
+        if (response.ok) {
+          message.style.display = 'block';
+          form.reset();
+        } else {
+          alert('There was a problem submitting your entry.');
+        }
+      })
+      .catch(() => alert('There was a problem submitting your entry.'));
+    });
+  </script>
+</body>
+</html>
